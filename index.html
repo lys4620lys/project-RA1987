@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heavy Mecha POV Simulation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="startupOverlay" class="overlay active">
+      <h1>VT-09 HEAVY MECHA // COLD START</h1>
+      <p>Initialize systems in sequence to enable control.</p>
+      <ol>
+        <li data-step="engines">[1] Engines</li>
+        <li data-step="hydraulics">[2] Hydraulics</li>
+        <li data-step="psyche">[3] Psyche-link</li>
+      </ol>
+      <div class="startup-controls">
+        <button data-action="engines">Initialize Engines</button>
+        <button data-action="hydraulics">Initialize Hydraulics</button>
+        <button data-action="psyche">Initialize Psyche-link</button>
+      </div>
+      <small>Tip: follow order. Out-of-order activation causes subsystem fault delay.</small>
+    </div>
+
+    <div id="hud" class="overlay">
+      <div class="hud-grid"></div>
+      <div id="telemetryScroll"></div>
+
+      <div class="top-bar">
+        <span id="status">STATUS: BOOTING</span>
+        <span id="lockStatus">LOCK: NONE</span>
+        <span id="cooldowns">MISSILE CD: READY</span>
+      </div>
+
+      <div class="crosshair"></div>
+
+      <div id="cockpitShell">
+        <div class="display" id="radarPanel">
+          <h3>RADAR // TOPO</h3>
+          <canvas id="radarCanvas" width="250" height="180"></canvas>
+        </div>
+        <div class="display" id="psychePanel">
+          <h3>PSYCHE-SYNC // WIREFRAME</h3>
+          <canvas id="psycheCanvas" width="250" height="180"></canvas>
+        </div>
+        <div class="display" id="heatPanel">
+          <h3>THERMAL MGMT</h3>
+          <canvas id="heatCanvas" width="250" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="readouts">
+        <div>SPD <strong id="speedReadout">0</strong> km/h</div>
+        <div>TORQUE <strong id="torqueReadout">0</strong>%</div>
+        <div>SYNC <strong id="syncReadout">0</strong>%</div>
+        <div>HEAT <strong id="heatReadout">0</strong>%</div>
+      </div>
+
+      <div class="controls-help">
+        W/S Move | A/D Rotate | Shift Sprint | Space Jump | Mouse Drag Aim | LMB Fire | RMB Lock
+        Q Missile | E Melee | F Parry | Z Cooling
+      </div>
+    </div>
+
+    <div id="postFx"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

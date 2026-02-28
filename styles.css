@@ -1,0 +1,274 @@
+:root {
+  --neon-blue: #0b39ff;
+  --neon-yellow: #e2ff00;
+  --cockpit-dark: #040609;
+  --steel: #1a1f27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Consolas", "Roboto Mono", monospace;
+  background: #000;
+  color: var(--neon-blue);
+}
+
+#scene {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#startupOverlay {
+  background: radial-gradient(circle at center, #060913d0 0%, #000 70%);
+  display: none;
+  pointer-events: auto;
+  color: var(--neon-blue);
+  text-align: center;
+  padding-top: 10vh;
+  z-index: 100;
+}
+
+#startupOverlay.active {
+  display: block;
+}
+
+#startupOverlay h1 {
+  letter-spacing: 0.25rem;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 8px #dde907b5;
+}
+
+#startupOverlay ol {
+  width: min(520px, 80vw);
+  margin: 1rem auto;
+  text-align: left;
+  border: 1px solid #2147ff;
+  padding: 1rem 2rem;
+  background: #02040dcc;
+}
+
+#startupOverlay li.done {
+  color: #68ff93;
+}
+
+#startupOverlay li.pending {
+  opacity: 0.45;
+}
+
+.startup-controls {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+button {
+  background: #050912;
+  border: 1px solid #2f52ff;
+  color: var(--neon-yellow);
+  padding: 0.6rem 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--neon-yellow);
+}
+
+#hud {
+  z-index: 20;
+  mix-blend-mode: screen;
+}
+
+.hud-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(11, 57, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 57, 255, 0.09) 1px, transparent 1px);
+  background-size: 42px 42px;
+  animation: gridShift 12s linear infinite;
+}
+
+@keyframes gridShift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(42px);
+  }
+}
+
+#telemetryScroll {
+  position: absolute;
+  right: 1.4rem;
+  top: 3.6rem;
+  width: 18rem;
+  height: 12rem;
+  border: 1px solid #2f52ff66;
+  background: #020711a8;
+  overflow: hidden;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  padding: 0.45rem;
+}
+
+.telemetry-line {
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 6px #f1ff5d77;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #2b4cff;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: var(--neon-yellow);
+}
+
+.crosshair::before {
+  width: 2px;
+  height: 58px;
+  left: 50%;
+  top: -8px;
+  transform: translateX(-50%);
+}
+
+.crosshair::after {
+  height: 2px;
+  width: 58px;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#cockpitShell {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 980px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  padding: 0.8rem;
+  background: linear-gradient(180deg, #161c26dd, #05070ecd);
+  border: 2px solid #2c3446;
+  box-shadow: inset 0 0 22px #000;
+}
+
+.display {
+  background: #02050ca8;
+  border: 1px solid #2e53ff;
+  padding: 0.35rem;
+  box-shadow: inset 0 0 18px #020a2a;
+}
+
+.display h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--neon-yellow);
+}
+
+.display canvas {
+  width: 100%;
+  height: 180px;
+  display: block;
+  background: #020611;
+}
+
+.readouts {
+  position: absolute;
+  left: 1rem;
+  bottom: 16.4rem;
+  display: grid;
+  gap: 0.2rem;
+  background: #0009;
+  padding: 0.6rem;
+  border: 1px solid #2f50ff66;
+}
+
+.controls-help {
+  position: absolute;
+  bottom: 0.2rem;
+  width: 100%;
+  text-align: center;
+  color: #8ea8ff;
+  font-size: 0.74rem;
+}
+
+#postFx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(14, 30, 90, 0.16) 4px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+#postFx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 52% 49%, transparent 54%, rgba(0, 0, 0, 0.62));
+}
+
+.damage-glitch {
+  animation: glitch 0.25s steps(2) 6;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    transform: translate(-3px, 1px);
+    filter: hue-rotate(35deg);
+  }
+  66% {
+    transform: translate(3px, -2px);
+    filter: hue-rotate(-30deg) saturate(1.6);
+  }
+  100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+}
